@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.RecipeStepsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.RecipeSteps">
+    <!--@mbg.generated-->
+    <!--@Table recipe_steps-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="recipe_id" jdbcType="BIGINT" property="recipeId" />
+    <result column="step_number" jdbcType="INTEGER" property="stepNumber" />
+    <result column="description" jdbcType="LONGVARCHAR" property="description" />
+    <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, recipe_id, step_number, description, image_url, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select
+    <include refid="Base_Column_List" />
+    from recipe_steps
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByRecipeId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from recipe_steps
+    where recipe_id = #{recipeId,jdbcType=BIGINT}
+    order by step_number
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from recipe_steps
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.RecipeSteps" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into recipe_steps (recipe_id, step_number, description, 
+      image_url, created_time, updated_time
+      )
+    values (#{recipeId,jdbcType=BIGINT}, #{stepNumber,jdbcType=INTEGER}, #{description,jdbcType=LONGVARCHAR}, 
+      #{imageUrl,jdbcType=VARCHAR}, #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.RecipeSteps" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into recipe_steps
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="recipeId != null">
+        recipe_id,
+      </if>
+      <if test="stepNumber != null">
+        step_number,
+      </if>
+      <if test="description != null">
+        description,
+      </if>
+      <if test="imageUrl != null">
+        image_url,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="recipeId != null">
+        #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="stepNumber != null">
+        #{stepNumber,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="imageUrl != null">
+        #{imageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.RecipeSteps">
+    <!--@mbg.generated-->
+    update recipe_steps
+    <set>
+      <if test="recipeId != null">
+        recipe_id = #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="stepNumber != null">
+        step_number = #{stepNumber,jdbcType=INTEGER},
+      </if>
+      <if test="description != null">
+        description = #{description,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="imageUrl != null">
+        image_url = #{imageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.RecipeSteps">
+    <!--@mbg.generated-->
+    update recipe_steps
+    set recipe_id = #{recipeId,jdbcType=BIGINT},
+      step_number = #{stepNumber,jdbcType=INTEGER},
+      description = #{description,jdbcType=LONGVARCHAR},
+      image_url = #{imageUrl,jdbcType=VARCHAR},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <!-- 根据菜谱ID删除步骤 -->
+  <delete id="deleteByRecipeId" parameterType="java.lang.Long">
+    DELETE FROM recipe_steps
+    WHERE recipe_id = #{recipeId,jdbcType=BIGINT}
+  </delete>
+</mapper>

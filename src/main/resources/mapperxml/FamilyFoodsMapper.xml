@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.FamilyFoodsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.FamilyFoods">
+    <!--@mbg.generated-->
+    <!--@Table family_foods-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="family_id" jdbcType="BIGINT" property="familyId" />
+    <result column="food_id" jdbcType="BIGINT" property="foodId" />
+    <result column="quantity" jdbcType="DECIMAL" property="quantity" />
+    <result column="unit" jdbcType="VARCHAR" property="unit" />
+    <result column="purchase_date" jdbcType="DATE" property="purchaseDate" />
+    <result column="expiry_date" jdbcType="DATE" property="expiryDate" />
+    <result column="storage_method" jdbcType="VARCHAR" property="storageMethod" />
+    <result column="added_by" jdbcType="BIGINT" property="addedBy" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, family_id, food_id, quantity, unit, purchase_date, expiry_date, storage_method, 
+    added_by, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select
+    <include refid="Base_Column_List" />
+    from family_foods
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByFamilyId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from family_foods
+    where family_id = #{familyId,jdbcType=BIGINT}
+    order by created_time desc
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from family_foods
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.FamilyFoods" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into family_foods (family_id, food_id, quantity, 
+      unit, purchase_date, expiry_date, 
+      storage_method, added_by, created_time, 
+      updated_time)
+    values (#{familyId,jdbcType=BIGINT}, #{foodId,jdbcType=BIGINT}, #{quantity,jdbcType=DECIMAL}, 
+      #{unit,jdbcType=VARCHAR}, #{purchaseDate,jdbcType=DATE}, #{expiryDate,jdbcType=DATE}, 
+      #{storageMethod,jdbcType=VARCHAR}, #{addedBy,jdbcType=BIGINT}, #{createdTime,jdbcType=TIMESTAMP}, 
+      #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.FamilyFoods" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into family_foods
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="familyId != null">
+        family_id,
+      </if>
+      <if test="foodId != null">
+        food_id,
+      </if>
+      <if test="quantity != null">
+        quantity,
+      </if>
+      <if test="unit != null">
+        unit,
+      </if>
+      <if test="purchaseDate != null">
+        purchase_date,
+      </if>
+      <if test="expiryDate != null">
+        expiry_date,
+      </if>
+      <if test="storageMethod != null">
+        storage_method,
+      </if>
+      <if test="addedBy != null">
+        added_by,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="familyId != null">
+        #{familyId,jdbcType=BIGINT},
+      </if>
+      <if test="foodId != null">
+        #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="quantity != null">
+        #{quantity,jdbcType=DECIMAL},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="purchaseDate != null">
+        #{purchaseDate,jdbcType=DATE},
+      </if>
+      <if test="expiryDate != null">
+        #{expiryDate,jdbcType=DATE},
+      </if>
+      <if test="storageMethod != null">
+        #{storageMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="addedBy != null">
+        #{addedBy,jdbcType=BIGINT},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.FamilyFoods">
+    <!--@mbg.generated-->
+    update family_foods
+    <set>
+      <if test="familyId != null">
+        family_id = #{familyId,jdbcType=BIGINT},
+      </if>
+      <if test="foodId != null">
+        food_id = #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="quantity != null">
+        quantity = #{quantity,jdbcType=DECIMAL},
+      </if>
+      <if test="unit != null">
+        unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="purchaseDate != null">
+        purchase_date = #{purchaseDate,jdbcType=DATE},
+      </if>
+      <if test="expiryDate != null">
+        expiry_date = #{expiryDate,jdbcType=DATE},
+      </if>
+      <if test="storageMethod != null">
+        storage_method = #{storageMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="addedBy != null">
+        added_by = #{addedBy,jdbcType=BIGINT},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.FamilyFoods">
+    <!--@mbg.generated-->
+    update family_foods
+    set family_id = #{familyId,jdbcType=BIGINT},
+      food_id = #{foodId,jdbcType=BIGINT},
+      quantity = #{quantity,jdbcType=DECIMAL},
+      unit = #{unit,jdbcType=VARCHAR},
+      purchase_date = #{purchaseDate,jdbcType=DATE},
+      expiry_date = #{expiryDate,jdbcType=DATE},
+      storage_method = #{storageMethod,jdbcType=VARCHAR},
+      added_by = #{addedBy,jdbcType=BIGINT},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

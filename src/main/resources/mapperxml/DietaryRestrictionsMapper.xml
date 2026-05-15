@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.DietaryRestrictionsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.DietaryRestrictions">
+    <!--@mbg.generated-->
+    <!--@Table dietary_restrictions-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="restriction_type" jdbcType="TINYINT" property="restrictionType" />
+    <result column="food_id" jdbcType="BIGINT" property="foodId" />
+    <result column="description" jdbcType="VARCHAR" property="description" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, user_id, restriction_type, food_id, description, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from dietary_restrictions
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from dietary_restrictions
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.DietaryRestrictions" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into dietary_restrictions (user_id, restriction_type, food_id, 
+      description, created_time, updated_time
+      )
+    values (#{userId,jdbcType=BIGINT}, #{restrictionType,jdbcType=TINYINT}, #{foodId,jdbcType=BIGINT}, 
+      #{description,jdbcType=VARCHAR}, #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.DietaryRestrictions" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into dietary_restrictions
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="restrictionType != null">
+        restriction_type,
+      </if>
+      <if test="foodId != null">
+        food_id,
+      </if>
+      <if test="description != null">
+        description,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="restrictionType != null">
+        #{restrictionType,jdbcType=TINYINT},
+      </if>
+      <if test="foodId != null">
+        #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.DietaryRestrictions">
+    <!--@mbg.generated-->
+    update dietary_restrictions
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="restrictionType != null">
+        restriction_type = #{restrictionType,jdbcType=TINYINT},
+      </if>
+      <if test="foodId != null">
+        food_id = #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="description != null">
+        description = #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.DietaryRestrictions">
+    <!--@mbg.generated-->
+    update dietary_restrictions
+    set user_id = #{userId,jdbcType=BIGINT},
+      restriction_type = #{restrictionType,jdbcType=TINYINT},
+      food_id = #{foodId,jdbcType=BIGINT},
+      description = #{description,jdbcType=VARCHAR},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

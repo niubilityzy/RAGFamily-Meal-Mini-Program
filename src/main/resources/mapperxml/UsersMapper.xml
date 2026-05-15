@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.UsersMapper">
+  <resultMap id="BaseResultMap" type="com.domain.Users">
+    <!--@mbg.generated-->
+    <!--@Table users-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="username" jdbcType="VARCHAR" property="username" />
+    <result column="password" jdbcType="VARCHAR" property="password" />
+    <result column="nickname" jdbcType="VARCHAR" property="nickname" />
+    <result column="avatar_url" jdbcType="VARCHAR" property="avatarUrl" />
+    <result column="gender" jdbcType="TINYINT" property="gender" />
+    <result column="age" jdbcType="INTEGER" property="age" />
+    <result column="height" jdbcType="DECIMAL" property="height" />
+    <result column="weight" jdbcType="DECIMAL" property="weight" />
+    <result column="activity_level" jdbcType="TINYINT" property="activityLevel" />
+    <result column="health_goal" jdbcType="TINYINT" property="healthGoal" />
+    <result column="target_weight" jdbcType="DECIMAL" property="targetWeight" />
+    <result column="weekly_goal" jdbcType="DECIMAL" property="weeklyGoal" />
+    <result column="basal_metabolic_rate" jdbcType="DECIMAL" property="basalMetabolicRate" />
+    <result column="total_energy_expenditure" jdbcType="DECIMAL" property="totalEnergyExpenditure" />
+    <result column="phone" jdbcType="VARCHAR" property="phone" />
+    <result column="email" jdbcType="VARCHAR" property="email" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, username, `password`, nickname, avatar_url, gender, age, height, weight, activity_level, 
+    health_goal, target_weight, weekly_goal, basal_metabolic_rate, total_energy_expenditure, 
+    phone, email, `status`, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from users
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByUsername" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from users
+    where username = #{username,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from users
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.Users" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into users (username, `password`, nickname, 
+      avatar_url, gender, age, 
+      height, weight, activity_level, 
+      health_goal, target_weight, weekly_goal, 
+      basal_metabolic_rate, total_energy_expenditure, 
+      phone, email, `status`, 
+      created_time, updated_time)
+    values (#{username,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, #{nickname,jdbcType=VARCHAR}, 
+      #{avatarUrl,jdbcType=VARCHAR}, #{gender,jdbcType=TINYINT}, #{age,jdbcType=INTEGER}, 
+      #{height,jdbcType=DECIMAL}, #{weight,jdbcType=DECIMAL}, #{activityLevel,jdbcType=TINYINT}, 
+      #{healthGoal,jdbcType=TINYINT}, #{targetWeight,jdbcType=DECIMAL}, #{weeklyGoal,jdbcType=DECIMAL}, 
+      #{basalMetabolicRate,jdbcType=DECIMAL}, #{totalEnergyExpenditure,jdbcType=DECIMAL}, 
+      #{phone,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR}, #{status,jdbcType=TINYINT}, 
+      #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.Users" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into users
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="username != null">
+        username,
+      </if>
+      <if test="password != null">
+        `password`,
+      </if>
+      <if test="nickname != null">
+        nickname,
+      </if>
+      <if test="avatarUrl != null">
+        avatar_url,
+      </if>
+      <if test="gender != null">
+        gender,
+      </if>
+      <if test="age != null">
+        age,
+      </if>
+      <if test="height != null">
+        height,
+      </if>
+      <if test="weight != null">
+        weight,
+      </if>
+      <if test="activityLevel != null">
+        activity_level,
+      </if>
+      <if test="healthGoal != null">
+        health_goal,
+      </if>
+      <if test="targetWeight != null">
+        target_weight,
+      </if>
+      <if test="weeklyGoal != null">
+        weekly_goal,
+      </if>
+      <if test="basalMetabolicRate != null">
+        basal_metabolic_rate,
+      </if>
+      <if test="totalEnergyExpenditure != null">
+        total_energy_expenditure,
+      </if>
+      <if test="phone != null">
+        phone,
+      </if>
+      <if test="email != null">
+        email,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="username != null">
+        #{username,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null">
+        #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="avatarUrl != null">
+        #{avatarUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="gender != null">
+        #{gender,jdbcType=TINYINT},
+      </if>
+      <if test="age != null">
+        #{age,jdbcType=INTEGER},
+      </if>
+      <if test="height != null">
+        #{height,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="activityLevel != null">
+        #{activityLevel,jdbcType=TINYINT},
+      </if>
+      <if test="healthGoal != null">
+        #{healthGoal,jdbcType=TINYINT},
+      </if>
+      <if test="targetWeight != null">
+        #{targetWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="weeklyGoal != null">
+        #{weeklyGoal,jdbcType=DECIMAL},
+      </if>
+      <if test="basalMetabolicRate != null">
+        #{basalMetabolicRate,jdbcType=DECIMAL},
+      </if>
+      <if test="totalEnergyExpenditure != null">
+        #{totalEnergyExpenditure,jdbcType=DECIMAL},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.Users">
+    <!--@mbg.generated-->
+    update users
+    <set>
+      <if test="username != null">
+        username = #{username,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null">
+        `password` = #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="nickname != null">
+        nickname = #{nickname,jdbcType=VARCHAR},
+      </if>
+      <if test="avatarUrl != null">
+        avatar_url = #{avatarUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="gender != null">
+        gender = #{gender,jdbcType=TINYINT},
+      </if>
+      <if test="age != null">
+        age = #{age,jdbcType=INTEGER},
+      </if>
+      <if test="height != null">
+        height = #{height,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        weight = #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="activityLevel != null">
+        activity_level = #{activityLevel,jdbcType=TINYINT},
+      </if>
+      <if test="healthGoal != null">
+        health_goal = #{healthGoal,jdbcType=TINYINT},
+      </if>
+      <if test="targetWeight != null">
+        target_weight = #{targetWeight,jdbcType=DECIMAL},
+      </if>
+      <if test="weeklyGoal != null">
+        weekly_goal = #{weeklyGoal,jdbcType=DECIMAL},
+      </if>
+      <if test="basalMetabolicRate != null">
+        basal_metabolic_rate = #{basalMetabolicRate,jdbcType=DECIMAL},
+      </if>
+      <if test="totalEnergyExpenditure != null">
+        total_energy_expenditure = #{totalEnergyExpenditure,jdbcType=DECIMAL},
+      </if>
+      <if test="phone != null">
+        phone = #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        email = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.Users">
+    <!--@mbg.generated-->
+    update users
+    set username = #{username,jdbcType=VARCHAR},
+      `password` = #{password,jdbcType=VARCHAR},
+      nickname = #{nickname,jdbcType=VARCHAR},
+      avatar_url = #{avatarUrl,jdbcType=VARCHAR},
+      gender = #{gender,jdbcType=TINYINT},
+      age = #{age,jdbcType=INTEGER},
+      height = #{height,jdbcType=DECIMAL},
+      weight = #{weight,jdbcType=DECIMAL},
+      activity_level = #{activityLevel,jdbcType=TINYINT},
+      health_goal = #{healthGoal,jdbcType=TINYINT},
+      target_weight = #{targetWeight,jdbcType=DECIMAL},
+      weekly_goal = #{weeklyGoal,jdbcType=DECIMAL},
+      basal_metabolic_rate = #{basalMetabolicRate,jdbcType=DECIMAL},
+      total_energy_expenditure = #{totalEnergyExpenditure,jdbcType=DECIMAL},
+      phone = #{phone,jdbcType=VARCHAR},
+      email = #{email,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=TINYINT},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectByCondition" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from users
+    where 1=1
+    <if test="username != null and username != ''">
+      and username like concat('%', #{username}, '%')
+    </if>
+    <if test="phone != null and phone != ''">
+      and phone like concat('%', #{phone}, '%')
+    </if>
+    <if test="status != null">
+      and `status` = #{status,jdbcType=TINYINT}
+    </if>
+    order by created_time desc
+  </select>
+</mapper>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.FoodNutrientsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.FoodNutrients">
+    <!--@mbg.generated-->
+    <!--@Table food_nutrients-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="food_id" jdbcType="BIGINT" property="foodId" />
+    <result column="nutrient_id" jdbcType="BIGINT" property="nutrientId" />
+    <result column="content" jdbcType="DECIMAL" property="content" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, food_id, nutrient_id, content, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from food_nutrients
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from food_nutrients
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.FoodNutrients" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into food_nutrients (food_id, nutrient_id, content, 
+      created_time, updated_time)
+    values (#{foodId,jdbcType=BIGINT}, #{nutrientId,jdbcType=BIGINT}, #{content,jdbcType=DECIMAL}, 
+      #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.FoodNutrients" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into food_nutrients
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="foodId != null">
+        food_id,
+      </if>
+      <if test="nutrientId != null">
+        nutrient_id,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="foodId != null">
+        #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="nutrientId != null">
+        #{nutrientId,jdbcType=BIGINT},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=DECIMAL},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.FoodNutrients">
+    <!--@mbg.generated-->
+    update food_nutrients
+    <set>
+      <if test="foodId != null">
+        food_id = #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="nutrientId != null">
+        nutrient_id = #{nutrientId,jdbcType=BIGINT},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=DECIMAL},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.FoodNutrients">
+    <!--@mbg.generated-->
+    update food_nutrients
+    set food_id = #{foodId,jdbcType=BIGINT},
+      nutrient_id = #{nutrientId,jdbcType=BIGINT},
+      content = #{content,jdbcType=DECIMAL},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectByFoodId" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from food_nutrients
+    where food_id = #{foodId,jdbcType=BIGINT}
+  </select>
+
+  <delete id="deleteByFoodId">
+    delete from food_nutrients
+    where food_id = #{foodId,jdbcType=BIGINT}
+  </delete>
+</mapper>

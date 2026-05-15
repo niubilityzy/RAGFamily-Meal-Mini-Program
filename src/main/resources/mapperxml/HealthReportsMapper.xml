@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.HealthReportsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.HealthReports">
+    <!--@mbg.generated-->
+    <!--@Table health_reports-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="report_type" jdbcType="TINYINT" property="reportType" />
+    <result column="period_start" jdbcType="DATE" property="periodStart" />
+    <result column="period_end" jdbcType="DATE" property="periodEnd" />
+    <result column="score" jdbcType="INTEGER" property="score" />
+    <result column="summary" jdbcType="LONGVARCHAR" property="summary" />
+    <result column="suggestions" jdbcType="LONGVARCHAR" property="suggestions" />
+    <result column="next_focus" jdbcType="LONGVARCHAR" property="nextFocus" />
+    <result column="report_url" jdbcType="VARCHAR" property="reportUrl" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, user_id, report_type, period_start, period_end, score, summary, suggestions, 
+    next_focus, report_url, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from health_reports
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from health_reports
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.HealthReports" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into health_reports (user_id, report_type, period_start, 
+      period_end, score, summary, 
+      suggestions, next_focus, report_url, 
+      created_time, updated_time)
+    values (#{userId,jdbcType=BIGINT}, #{reportType,jdbcType=TINYINT}, #{periodStart,jdbcType=DATE}, 
+      #{periodEnd,jdbcType=DATE}, #{score,jdbcType=INTEGER}, #{summary,jdbcType=LONGVARCHAR}, 
+      #{suggestions,jdbcType=LONGVARCHAR}, #{nextFocus,jdbcType=LONGVARCHAR}, #{reportUrl,jdbcType=VARCHAR}, 
+      #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.HealthReports" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into health_reports
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="reportType != null">
+        report_type,
+      </if>
+      <if test="periodStart != null">
+        period_start,
+      </if>
+      <if test="periodEnd != null">
+        period_end,
+      </if>
+      <if test="score != null">
+        score,
+      </if>
+      <if test="summary != null">
+        summary,
+      </if>
+      <if test="suggestions != null">
+        suggestions,
+      </if>
+      <if test="nextFocus != null">
+        next_focus,
+      </if>
+      <if test="reportUrl != null">
+        report_url,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="reportType != null">
+        #{reportType,jdbcType=TINYINT},
+      </if>
+      <if test="periodStart != null">
+        #{periodStart,jdbcType=DATE},
+      </if>
+      <if test="periodEnd != null">
+        #{periodEnd,jdbcType=DATE},
+      </if>
+      <if test="score != null">
+        #{score,jdbcType=INTEGER},
+      </if>
+      <if test="summary != null">
+        #{summary,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="suggestions != null">
+        #{suggestions,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="nextFocus != null">
+        #{nextFocus,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="reportUrl != null">
+        #{reportUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.HealthReports">
+    <!--@mbg.generated-->
+    update health_reports
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="reportType != null">
+        report_type = #{reportType,jdbcType=TINYINT},
+      </if>
+      <if test="periodStart != null">
+        period_start = #{periodStart,jdbcType=DATE},
+      </if>
+      <if test="periodEnd != null">
+        period_end = #{periodEnd,jdbcType=DATE},
+      </if>
+      <if test="score != null">
+        score = #{score,jdbcType=INTEGER},
+      </if>
+      <if test="summary != null">
+        summary = #{summary,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="suggestions != null">
+        suggestions = #{suggestions,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="nextFocus != null">
+        next_focus = #{nextFocus,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="reportUrl != null">
+        report_url = #{reportUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.HealthReports">
+    <!--@mbg.generated-->
+    update health_reports
+    set user_id = #{userId,jdbcType=BIGINT},
+      report_type = #{reportType,jdbcType=TINYINT},
+      period_start = #{periodStart,jdbcType=DATE},
+      period_end = #{periodEnd,jdbcType=DATE},
+      score = #{score,jdbcType=INTEGER},
+      summary = #{summary,jdbcType=LONGVARCHAR},
+      suggestions = #{suggestions,jdbcType=LONGVARCHAR},
+      next_focus = #{nextFocus,jdbcType=LONGVARCHAR},
+      report_url = #{reportUrl,jdbcType=VARCHAR},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

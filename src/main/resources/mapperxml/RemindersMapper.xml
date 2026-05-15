@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.RemindersMapper">
+  <resultMap id="BaseResultMap" type="com.domain.Reminders">
+    <!--@mbg.generated-->
+    <!--@Table reminders-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="reminder_type" jdbcType="TINYINT" property="reminderType" />
+    <result column="title" jdbcType="VARCHAR" property="title" />
+    <result column="content" jdbcType="LONGVARCHAR" property="content" />
+    <result column="reminder_time" jdbcType="TIME" property="reminderTime" />
+    <result column="repeat_type" jdbcType="TINYINT" property="repeatType" />
+    <result column="repeat_days" jdbcType="VARCHAR" property="repeatDays" />
+    <result column="related_id" jdbcType="BIGINT" property="relatedId" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, user_id, reminder_type, title, content, reminder_time, repeat_type, repeat_days, 
+    related_id, `status`, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from reminders
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from reminders
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.Reminders" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into reminders (user_id, reminder_type, title, 
+      content, reminder_time, repeat_type, 
+      repeat_days, related_id, `status`, 
+      created_time, updated_time)
+    values (#{userId,jdbcType=BIGINT}, #{reminderType,jdbcType=TINYINT}, #{title,jdbcType=VARCHAR}, 
+      #{content,jdbcType=LONGVARCHAR}, #{reminderTime,jdbcType=TIME}, #{repeatType,jdbcType=TINYINT}, 
+      #{repeatDays,jdbcType=VARCHAR}, #{relatedId,jdbcType=BIGINT}, #{status,jdbcType=TINYINT}, 
+      #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.Reminders" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into reminders
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="reminderType != null">
+        reminder_type,
+      </if>
+      <if test="title != null">
+        title,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="reminderTime != null">
+        reminder_time,
+      </if>
+      <if test="repeatType != null">
+        repeat_type,
+      </if>
+      <if test="repeatDays != null">
+        repeat_days,
+      </if>
+      <if test="relatedId != null">
+        related_id,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="reminderType != null">
+        #{reminderType,jdbcType=TINYINT},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="reminderTime != null">
+        #{reminderTime,jdbcType=TIME},
+      </if>
+      <if test="repeatType != null">
+        #{repeatType,jdbcType=TINYINT},
+      </if>
+      <if test="repeatDays != null">
+        #{repeatDays,jdbcType=VARCHAR},
+      </if>
+      <if test="relatedId != null">
+        #{relatedId,jdbcType=BIGINT},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.Reminders">
+    <!--@mbg.generated-->
+    update reminders
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="reminderType != null">
+        reminder_type = #{reminderType,jdbcType=TINYINT},
+      </if>
+      <if test="title != null">
+        title = #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="reminderTime != null">
+        reminder_time = #{reminderTime,jdbcType=TIME},
+      </if>
+      <if test="repeatType != null">
+        repeat_type = #{repeatType,jdbcType=TINYINT},
+      </if>
+      <if test="repeatDays != null">
+        repeat_days = #{repeatDays,jdbcType=VARCHAR},
+      </if>
+      <if test="relatedId != null">
+        related_id = #{relatedId,jdbcType=BIGINT},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.Reminders">
+    <!--@mbg.generated-->
+    update reminders
+    set user_id = #{userId,jdbcType=BIGINT},
+      reminder_type = #{reminderType,jdbcType=TINYINT},
+      title = #{title,jdbcType=VARCHAR},
+      content = #{content,jdbcType=LONGVARCHAR},
+      reminder_time = #{reminderTime,jdbcType=TIME},
+      repeat_type = #{repeatType,jdbcType=TINYINT},
+      repeat_days = #{repeatDays,jdbcType=VARCHAR},
+      related_id = #{relatedId,jdbcType=BIGINT},
+      `status` = #{status,jdbcType=TINYINT},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

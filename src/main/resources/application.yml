@@ -1,0 +1,61 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: dietary-model
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dietary_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password:
+
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+mybatis:
+  mapper-locations: classpath:mapperxml/*.xml
+  type-aliases-package: com.domain
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: dietary-model-secret-key-2024-very-long-secret
+  expiration: 604800000
+
+# Milvus Vector Database
+milvus:
+  host: 192.168.133.128
+  port: 19530
+  database: default
+  token: ""
+
+# Zhipu AI Configuration for GLM-4
+zhipu:
+  api-key: 86971ce0d0eb4488b9d89c82c56c734f.OOuN34wu7jBbMk71
+  model: glm-4
+  embedding-model: embedding-2
+
+logging:
+  level:
+    com.mapper: debug
+    com.rag: debug

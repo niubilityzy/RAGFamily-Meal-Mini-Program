@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.RecipesMapper">
+  <resultMap id="BaseResultMap" type="com.domain.Recipes">
+    <!--@mbg.generated-->
+    <!--@Table recipes-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="name" jdbcType="VARCHAR" property="name" />
+    <result column="description" jdbcType="LONGVARCHAR" property="description" />
+    <result column="cover_image_url" jdbcType="VARCHAR" property="coverImageUrl" />
+    <result column="cooking_time" jdbcType="INTEGER" property="cookingTime" />
+    <result column="difficulty" jdbcType="TINYINT" property="difficulty" />
+    <result column="servings" jdbcType="INTEGER" property="servings" />
+    <result column="total_calories" jdbcType="DECIMAL" property="totalCalories" />
+    <result column="cuisine_type" jdbcType="VARCHAR" property="cuisineType" />
+    <result column="cooking_method" jdbcType="VARCHAR" property="cookingMethod" />
+    <result column="suitable_diet" jdbcType="TINYINT" property="suitableDiet" />
+    <result column="views" jdbcType="INTEGER" property="views" />
+    <result column="likes" jdbcType="INTEGER" property="likes" />
+    <result column="creator_id" jdbcType="BIGINT" property="creatorId" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, `name`, description, cover_image_url, cooking_time, difficulty, servings, total_calories, 
+    cuisine_type, cooking_method, suitable_diet, views, likes, creator_id, `status`, 
+    created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from recipes
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from recipes
+    where status = 1
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from recipes
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.Recipes" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into recipes (`name`, description, cover_image_url, 
+      cooking_time, difficulty, servings, 
+      total_calories, cuisine_type, cooking_method, 
+      suitable_diet, views, likes, 
+      creator_id, `status`, created_time, 
+      updated_time)
+    values (#{name,jdbcType=VARCHAR}, #{description,jdbcType=LONGVARCHAR}, #{coverImageUrl,jdbcType=VARCHAR}, 
+      #{cookingTime,jdbcType=INTEGER}, #{difficulty,jdbcType=TINYINT}, #{servings,jdbcType=INTEGER}, 
+      #{totalCalories,jdbcType=DECIMAL}, #{cuisineType,jdbcType=VARCHAR}, #{cookingMethod,jdbcType=VARCHAR}, 
+      #{suitableDiet,jdbcType=TINYINT}, #{views,jdbcType=INTEGER}, #{likes,jdbcType=INTEGER}, 
+      #{creatorId,jdbcType=BIGINT}, #{status,jdbcType=TINYINT}, #{createdTime,jdbcType=TIMESTAMP}, 
+      #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.Recipes" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into recipes
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="name != null">
+        `name`,
+      </if>
+      <if test="description != null">
+        description,
+      </if>
+      <if test="coverImageUrl != null">
+        cover_image_url,
+      </if>
+      <if test="cookingTime != null">
+        cooking_time,
+      </if>
+      <if test="difficulty != null">
+        difficulty,
+      </if>
+      <if test="servings != null">
+        servings,
+      </if>
+      <if test="totalCalories != null">
+        total_calories,
+      </if>
+      <if test="cuisineType != null">
+        cuisine_type,
+      </if>
+      <if test="cookingMethod != null">
+        cooking_method,
+      </if>
+      <if test="suitableDiet != null">
+        suitable_diet,
+      </if>
+      <if test="views != null">
+        views,
+      </if>
+      <if test="likes != null">
+        likes,
+      </if>
+      <if test="creatorId != null">
+        creator_id,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="coverImageUrl != null">
+        #{coverImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="cookingTime != null">
+        #{cookingTime,jdbcType=INTEGER},
+      </if>
+      <if test="difficulty != null">
+        #{difficulty,jdbcType=TINYINT},
+      </if>
+      <if test="servings != null">
+        #{servings,jdbcType=INTEGER},
+      </if>
+      <if test="totalCalories != null">
+        #{totalCalories,jdbcType=DECIMAL},
+      </if>
+      <if test="cuisineType != null">
+        #{cuisineType,jdbcType=VARCHAR},
+      </if>
+      <if test="cookingMethod != null">
+        #{cookingMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="suitableDiet != null">
+        #{suitableDiet,jdbcType=TINYINT},
+      </if>
+      <if test="views != null">
+        #{views,jdbcType=INTEGER},
+      </if>
+      <if test="likes != null">
+        #{likes,jdbcType=INTEGER},
+      </if>
+      <if test="creatorId != null">
+        #{creatorId,jdbcType=BIGINT},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.Recipes">
+    <!--@mbg.generated-->
+    update recipes
+    <set>
+      <if test="name != null">
+        `name` = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        description = #{description,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="coverImageUrl != null">
+        cover_image_url = #{coverImageUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="cookingTime != null">
+        cooking_time = #{cookingTime,jdbcType=INTEGER},
+      </if>
+      <if test="difficulty != null">
+        difficulty = #{difficulty,jdbcType=TINYINT},
+      </if>
+      <if test="servings != null">
+        servings = #{servings,jdbcType=INTEGER},
+      </if>
+      <if test="totalCalories != null">
+        total_calories = #{totalCalories,jdbcType=DECIMAL},
+      </if>
+      <if test="cuisineType != null">
+        cuisine_type = #{cuisineType,jdbcType=VARCHAR},
+      </if>
+      <if test="cookingMethod != null">
+        cooking_method = #{cookingMethod,jdbcType=VARCHAR},
+      </if>
+      <if test="suitableDiet != null">
+        suitable_diet = #{suitableDiet,jdbcType=TINYINT},
+      </if>
+      <if test="views != null">
+        views = #{views,jdbcType=INTEGER},
+      </if>
+      <if test="likes != null">
+        likes = #{likes,jdbcType=INTEGER},
+      </if>
+      <if test="creatorId != null">
+        creator_id = #{creatorId,jdbcType=BIGINT},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.Recipes">
+    <!--@mbg.generated-->
+    update recipes
+    set `name` = #{name,jdbcType=VARCHAR},
+      description = #{description,jdbcType=LONGVARCHAR},
+      cover_image_url = #{coverImageUrl,jdbcType=VARCHAR},
+      cooking_time = #{cookingTime,jdbcType=INTEGER},
+      difficulty = #{difficulty,jdbcType=TINYINT},
+      servings = #{servings,jdbcType=INTEGER},
+      total_calories = #{totalCalories,jdbcType=DECIMAL},
+      cuisine_type = #{cuisineType,jdbcType=VARCHAR},
+      cooking_method = #{cookingMethod,jdbcType=VARCHAR},
+      suitable_diet = #{suitableDiet,jdbcType=TINYINT},
+      views = #{views,jdbcType=INTEGER},
+      likes = #{likes,jdbcType=INTEGER},
+      creator_id = #{creatorId,jdbcType=BIGINT},
+      `status` = #{status,jdbcType=TINYINT},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <!-- 最简协同过滤：推荐相似菜谱 -->
+  <select id="selectSimilarRecipes" resultMap="BaseResultMap">
+    SELECT r.*
+    FROM recipes r
+    INNER JOIN recipe_foods rf1 ON r.id = rf1.recipe_id
+    WHERE r.status = 1
+      AND r.id != #{recipeId}
+      AND EXISTS (
+        SELECT 1 FROM recipe_foods rf2
+        WHERE rf2.recipe_id = #{recipeId}
+          AND rf1.food_id = rf2.food_id
+      )
+    GROUP BY r.id
+    ORDER BY r.likes DESC, r.views DESC
+    LIMIT #{limit}
+  </select>
+
+  <!-- 获取热门菜谱 -->
+  <select id="selectPopularRecipes" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM recipes
+    WHERE status = 1
+    ORDER BY likes DESC, views DESC
+    LIMIT #{limit}
+  </select>
+
+  <!-- 获取同烹饪方式的菜谱 -->
+  <select id="selectBySameCookingMethod" resultMap="BaseResultMap">
+    SELECT r.*
+    FROM recipes r
+    INNER JOIN recipes ref ON ref.id = #{recipeId}
+    WHERE r.status = 1
+      AND r.id != #{recipeId}
+      AND r.cooking_method = ref.cooking_method
+    ORDER BY r.likes DESC
+    LIMIT #{limit}
+  </select>
+
+  <!-- 获取同菜系的菜谱 -->
+  <select id="selectBySameCuisineType" resultMap="BaseResultMap">
+    SELECT r.*
+    FROM recipes r
+    INNER JOIN recipes ref ON ref.id = #{recipeId}
+    WHERE r.status = 1
+      AND r.id != #{recipeId}
+      AND r.cuisine_type = ref.cuisine_type
+    ORDER BY r.likes DESC
+    LIMIT #{limit}
+  </select>
+
+  <!-- 根据条件查询菜谱 -->
+  <select id="selectByCondition" resultMap="BaseResultMap">
+    SELECT
+    <include refid="Base_Column_List" />
+    FROM recipes
+    WHERE 1=1
+    <if test="keyword != null and keyword != ''">
+      AND (`name` LIKE CONCAT('%', #{keyword}, '%') OR description LIKE CONCAT('%', #{keyword}, '%'))
+    </if>
+    <if test="difficulty != null">
+      AND difficulty = #{difficulty}
+    </if>
+    <if test="suitableDiet != null">
+      AND suitable_diet = #{suitableDiet}
+    </if>
+    ORDER BY created_time DESC
+  </select>
+</mapper>

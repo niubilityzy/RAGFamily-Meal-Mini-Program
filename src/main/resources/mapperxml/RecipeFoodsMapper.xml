@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.RecipeFoodsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.RecipeFoods">
+    <!--@mbg.generated-->
+    <!--@Table recipe_foods-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="recipe_id" jdbcType="BIGINT" property="recipeId" />
+    <result column="food_id" jdbcType="BIGINT" property="foodId" />
+    <result column="quantity" jdbcType="DECIMAL" property="quantity" />
+    <result column="unit" jdbcType="VARCHAR" property="unit" />
+    <result column="usage_desc" jdbcType="VARCHAR" property="usageDesc" />
+    <result column="food_name" jdbcType="VARCHAR" property="foodName" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, recipe_id, food_id, quantity, unit, usage_desc, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select
+    <include refid="Base_Column_List" />
+    from recipe_foods
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByRecipeId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select rf.*, f.name as food_name
+    from recipe_foods rf
+    left join foods f on rf.food_id = f.id
+    where rf.recipe_id = #{recipeId,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from recipe_foods
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.RecipeFoods" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into recipe_foods (recipe_id, food_id, quantity, 
+      unit, usage_desc, created_time, 
+      updated_time)
+    values (#{recipeId,jdbcType=BIGINT}, #{foodId,jdbcType=BIGINT}, #{quantity,jdbcType=DECIMAL}, 
+      #{unit,jdbcType=VARCHAR}, #{usageDesc,jdbcType=VARCHAR}, #{createdTime,jdbcType=TIMESTAMP}, 
+      #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.RecipeFoods" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into recipe_foods
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="recipeId != null">
+        recipe_id,
+      </if>
+      <if test="foodId != null">
+        food_id,
+      </if>
+      <if test="quantity != null">
+        quantity,
+      </if>
+      <if test="unit != null">
+        unit,
+      </if>
+      <if test="usageDesc != null">
+        usage_desc,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="recipeId != null">
+        #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="foodId != null">
+        #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="quantity != null">
+        #{quantity,jdbcType=DECIMAL},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="usageDesc != null">
+        #{usageDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.RecipeFoods">
+    <!--@mbg.generated-->
+    update recipe_foods
+    <set>
+      <if test="recipeId != null">
+        recipe_id = #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="foodId != null">
+        food_id = #{foodId,jdbcType=BIGINT},
+      </if>
+      <if test="quantity != null">
+        quantity = #{quantity,jdbcType=DECIMAL},
+      </if>
+      <if test="unit != null">
+        unit = #{unit,jdbcType=VARCHAR},
+      </if>
+      <if test="usageDesc != null">
+        usage_desc = #{usageDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.RecipeFoods">
+    <!--@mbg.generated-->
+    update recipe_foods
+    set recipe_id = #{recipeId,jdbcType=BIGINT},
+      food_id = #{foodId,jdbcType=BIGINT},
+      quantity = #{quantity,jdbcType=DECIMAL},
+      unit = #{unit,jdbcType=VARCHAR},
+      usage_desc = #{usageDesc,jdbcType=VARCHAR},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <!-- 根据菜谱ID删除食材 -->
+  <delete id="deleteByRecipeId" parameterType="java.lang.Long">
+    DELETE FROM recipe_foods
+    WHERE recipe_id = #{recipeId,jdbcType=BIGINT}
+  </delete>
+</mapper>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.FeedbacksMapper">
+  <resultMap id="BaseResultMap" type="com.domain.Feedbacks">
+    <!--@mbg.generated-->
+    <!--@Table feedbacks-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="content" jdbcType="LONGVARCHAR" property="content" />
+    <result column="feedback_type" jdbcType="TINYINT" property="feedbackType" />
+    <result column="contact_info" jdbcType="VARCHAR" property="contactInfo" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="reply" jdbcType="LONGVARCHAR" property="reply" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, user_id, content, feedback_type, contact_info, `status`, reply, created_time, 
+    updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from feedbacks
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from feedbacks
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.Feedbacks" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into feedbacks (user_id, content, feedback_type, 
+      contact_info, `status`, reply, 
+      created_time, updated_time)
+    values (#{userId,jdbcType=BIGINT}, #{content,jdbcType=LONGVARCHAR}, #{feedbackType,jdbcType=TINYINT}, 
+      #{contactInfo,jdbcType=VARCHAR}, #{status,jdbcType=TINYINT}, #{reply,jdbcType=LONGVARCHAR}, 
+      #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.Feedbacks" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into feedbacks
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="content != null">
+        content,
+      </if>
+      <if test="feedbackType != null">
+        feedback_type,
+      </if>
+      <if test="contactInfo != null">
+        contact_info,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+      <if test="reply != null">
+        reply,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="feedbackType != null">
+        #{feedbackType,jdbcType=TINYINT},
+      </if>
+      <if test="contactInfo != null">
+        #{contactInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="reply != null">
+        #{reply,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.Feedbacks">
+    <!--@mbg.generated-->
+    update feedbacks
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="feedbackType != null">
+        feedback_type = #{feedbackType,jdbcType=TINYINT},
+      </if>
+      <if test="contactInfo != null">
+        contact_info = #{contactInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+      <if test="reply != null">
+        reply = #{reply,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.Feedbacks">
+    <!--@mbg.generated-->
+    update feedbacks
+    set user_id = #{userId,jdbcType=BIGINT},
+      content = #{content,jdbcType=LONGVARCHAR},
+      feedback_type = #{feedbackType,jdbcType=TINYINT},
+      contact_info = #{contactInfo,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=TINYINT},
+      reply = #{reply,jdbcType=LONGVARCHAR},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectByCondition" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from feedbacks
+    where 1=1
+    <if test="feedbackType != null">
+      and feedback_type = #{feedbackType,jdbcType=TINYINT}
+    </if>
+    <if test="status != null">
+      and `status` = #{status,jdbcType=TINYINT}
+    </if>
+    order by created_time desc
+  </select>
+</mapper>

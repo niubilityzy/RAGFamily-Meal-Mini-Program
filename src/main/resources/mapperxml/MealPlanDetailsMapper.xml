@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.MealPlanDetailsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.MealPlanDetails">
+    <!--@mbg.generated-->
+    <!--@Table meal_plan_details-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="plan_id" jdbcType="BIGINT" property="planId" />
+    <result column="plan_date" jdbcType="DATE" property="planDate" />
+    <result column="meal_type" jdbcType="TINYINT" property="mealType" />
+    <result column="recipe_id" jdbcType="BIGINT" property="recipeId" />
+    <result column="description" jdbcType="LONGVARCHAR" property="description" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, plan_id, plan_date, meal_type, recipe_id, description, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from meal_plan_details
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from meal_plan_details
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.MealPlanDetails" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into meal_plan_details (plan_id, plan_date, meal_type, 
+      recipe_id, description, created_time, 
+      updated_time)
+    values (#{planId,jdbcType=BIGINT}, #{planDate,jdbcType=DATE}, #{mealType,jdbcType=TINYINT}, 
+      #{recipeId,jdbcType=BIGINT}, #{description,jdbcType=LONGVARCHAR}, #{createdTime,jdbcType=TIMESTAMP}, 
+      #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.MealPlanDetails" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into meal_plan_details
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="planId != null">
+        plan_id,
+      </if>
+      <if test="planDate != null">
+        plan_date,
+      </if>
+      <if test="mealType != null">
+        meal_type,
+      </if>
+      <if test="recipeId != null">
+        recipe_id,
+      </if>
+      <if test="description != null">
+        description,
+      </if>
+      <if test="createdTime != null">
+        created_time,
+      </if>
+      <if test="updatedTime != null">
+        updated_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="planId != null">
+        #{planId,jdbcType=BIGINT},
+      </if>
+      <if test="planDate != null">
+        #{planDate,jdbcType=DATE},
+      </if>
+      <if test="mealType != null">
+        #{mealType,jdbcType=TINYINT},
+      </if>
+      <if test="recipeId != null">
+        #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="createdTime != null">
+        #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.MealPlanDetails">
+    <!--@mbg.generated-->
+    update meal_plan_details
+    <set>
+      <if test="planId != null">
+        plan_id = #{planId,jdbcType=BIGINT},
+      </if>
+      <if test="planDate != null">
+        plan_date = #{planDate,jdbcType=DATE},
+      </if>
+      <if test="mealType != null">
+        meal_type = #{mealType,jdbcType=TINYINT},
+      </if>
+      <if test="recipeId != null">
+        recipe_id = #{recipeId,jdbcType=BIGINT},
+      </if>
+      <if test="description != null">
+        description = #{description,jdbcType=LONGVARCHAR},
+      </if>
+      <if test="createdTime != null">
+        created_time = #{createdTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updatedTime != null">
+        updated_time = #{updatedTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.MealPlanDetails">
+    <!--@mbg.generated-->
+    update meal_plan_details
+    set plan_id = #{planId,jdbcType=BIGINT},
+      plan_date = #{planDate,jdbcType=DATE},
+      meal_type = #{mealType,jdbcType=TINYINT},
+      recipe_id = #{recipeId,jdbcType=BIGINT},
+      description = #{description,jdbcType=LONGVARCHAR},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

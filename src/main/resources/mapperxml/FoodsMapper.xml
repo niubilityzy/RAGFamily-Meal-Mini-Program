@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.FoodsMapper">
+  <resultMap id="BaseResultMap" type="com.domain.Foods">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="name" jdbcType="VARCHAR" property="name" />
+    <result column="category_id" jdbcType="BIGINT" property="categoryId" />
+    <result column="scientific_name" jdbcType="VARCHAR" property="scientificName" />
+    <result column="origin" jdbcType="VARCHAR" property="origin" />
+    <result column="season" jdbcType="VARCHAR" property="season" />
+    <result column="shelf_life" jdbcType="VARCHAR" property="shelfLife" />
+    <result column="suitable_people" jdbcType="VARCHAR" property="suitablePeople" />
+    <result column="taboo_people" jdbcType="VARCHAR" property="tabooPeople" />
+    <result column="description" jdbcType="LONGVARCHAR" property="description" />
+    <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+    <result column="barcode" jdbcType="VARCHAR" property="barcode" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="created_time" jdbcType="TIMESTAMP" property="createdTime" />
+    <result column="updated_time" jdbcType="TIMESTAMP" property="updatedTime" />
+    <result column="category_name" jdbcType="VARCHAR" property="categoryName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    id, `name`, category_id, scientific_name, origin, season, shelf_life, suitable_people,
+    taboo_people, description, image_url, barcode, `status`, created_time, updated_time
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from foods
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectAll" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from foods
+    where status = 1
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    delete from foods
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.Foods" useGeneratedKeys="true">
+    insert into foods (`name`, category_id, scientific_name,
+      origin, season, shelf_life,
+      suitable_people, taboo_people, description,
+      image_url, barcode, `status`,
+      created_time, updated_time)
+    values (#{name,jdbcType=VARCHAR}, #{categoryId,jdbcType=BIGINT}, #{scientificName,jdbcType=VARCHAR},
+      #{origin,jdbcType=VARCHAR}, #{season,jdbcType=VARCHAR}, #{shelfLife,jdbcType=VARCHAR},
+      #{suitablePeople,jdbcType=VARCHAR}, #{tabooPeople,jdbcType=VARCHAR}, #{description,jdbcType=LONGVARCHAR},
+      #{imageUrl,jdbcType=VARCHAR}, #{barcode,jdbcType=VARCHAR}, #{status,jdbcType=TINYINT},
+      #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.Foods" useGeneratedKeys="true">
+    insert into foods
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="name != null">`name`,</if>
+      <if test="categoryId != null">category_id,</if>
+      <if test="scientificName != null">scientific_name,</if>
+      <if test="origin != null">origin,</if>
+      <if test="season != null">season,</if>
+      <if test="shelfLife != null">shelf_life,</if>
+      <if test="suitablePeople != null">suitable_people,</if>
+      <if test="tabooPeople != null">taboo_people,</if>
+      <if test="description != null">description,</if>
+      <if test="imageUrl != null">image_url,</if>
+      <if test="barcode != null">barcode,</if>
+      <if test="status != null">`status`,</if>
+      <if test="createdTime != null">created_time,</if>
+      <if test="updatedTime != null">updated_time,</if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="name != null">#{name,jdbcType=VARCHAR},</if>
+      <if test="categoryId != null">#{categoryId,jdbcType=BIGINT},</if>
+      <if test="scientificName != null">#{scientificName,jdbcType=VARCHAR},</if>
+      <if test="origin != null">#{origin,jdbcType=VARCHAR},</if>
+      <if test="season != null">#{season,jdbcType=VARCHAR},</if>
+      <if test="shelfLife != null">#{shelfLife,jdbcType=VARCHAR},</if>
+      <if test="suitablePeople != null">#{suitablePeople,jdbcType=VARCHAR},</if>
+      <if test="tabooPeople != null">#{tabooPeople,jdbcType=VARCHAR},</if>
+      <if test="description != null">#{description,jdbcType=LONGVARCHAR},</if>
+      <if test="imageUrl != null">#{imageUrl,jdbcType=VARCHAR},</if>
+      <if test="barcode != null">#{barcode,jdbcType=VARCHAR},</if>
+      <if test="status != null">#{status,jdbcType=TINYINT},</if>
+      <if test="createdTime != null">#{createdTime,jdbcType=TIMESTAMP},</if>
+      <if test="updatedTime != null">#{updatedTime,jdbcType=TIMESTAMP},</if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.Foods">
+    update foods
+    <set>
+      <if test="name != null">`name` = #{name,jdbcType=VARCHAR},</if>
+      <if test="categoryId != null">category_id = #{categoryId,jdbcType=BIGINT},</if>
+      <if test="scientificName != null">scientific_name = #{scientificName,jdbcType=VARCHAR},</if>
+      <if test="origin != null">origin = #{origin,jdbcType=VARCHAR},</if>
+      <if test="season != null">season = #{season,jdbcType=VARCHAR},</if>
+      <if test="shelfLife != null">shelf_life = #{shelfLife,jdbcType=VARCHAR},</if>
+      <if test="suitablePeople != null">suitable_people = #{suitablePeople,jdbcType=VARCHAR},</if>
+      <if test="tabooPeople != null">taboo_people = #{tabooPeople,jdbcType=VARCHAR},</if>
+      <if test="description != null">description = #{description,jdbcType=LONGVARCHAR},</if>
+      <if test="imageUrl != null">image_url = #{imageUrl,jdbcType=VARCHAR},</if>
+      <if test="barcode != null">barcode = #{barcode,jdbcType=VARCHAR},</if>
+      <if test="status != null">`status` = #{status,jdbcType=TINYINT},</if>
+      <if test="createdTime != null">created_time = #{createdTime,jdbcType=TIMESTAMP},</if>
+      <if test="updatedTime != null">updated_time = #{updatedTime,jdbcType=TIMESTAMP},</if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.Foods">
+    update foods
+    set `name` = #{name,jdbcType=VARCHAR},
+      category_id = #{categoryId,jdbcType=BIGINT},
+      scientific_name = #{scientificName,jdbcType=VARCHAR},
+      origin = #{origin,jdbcType=VARCHAR},
+      season = #{season,jdbcType=VARCHAR},
+      shelf_life = #{shelfLife,jdbcType=VARCHAR},
+      suitable_people = #{suitablePeople,jdbcType=VARCHAR},
+      taboo_people = #{tabooPeople,jdbcType=VARCHAR},
+      description = #{description,jdbcType=LONGVARCHAR},
+      image_url = #{imageUrl,jdbcType=VARCHAR},
+      barcode = #{barcode,jdbcType=VARCHAR},
+      `status` = #{status,jdbcType=TINYINT},
+      created_time = #{createdTime,jdbcType=TIMESTAMP},
+      updated_time = #{updatedTime,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+
+  <select id="selectByCondition" resultMap="BaseResultMap">
+    select
+    f.id, f.`name`, f.category_id, f.scientific_name, f.origin, f.season, f.shelf_life, f.suitable_people,
+    f.taboo_people, f.description, f.image_url, f.barcode, f.`status`, f.created_time, f.updated_time,
+    fc.name as category_name
+    from foods f
+    left join food_categories fc on f.category_id = fc.id
+    where 1=1
+    <if test="keyword != null and keyword != ''">
+      and (f.`name` like concat('%', #{keyword}, '%') or f.description like concat('%', #{keyword}, '%'))
+    </if>
+    <if test="categoryId != null">
+      and f.category_id = #{categoryId,jdbcType=BIGINT}
+    </if>
+    <if test="season != null and season != ''">
+      and f.season = #{season,jdbcType=VARCHAR}
+    </if>
+    order by f.created_time desc
+  </select>
+
+  <select id="selectFoodDetailById" resultType="com.vo.FoodDetailVO">
+    select
+    f.id, f.`name`, f.category_id, f.scientific_name, f.origin, f.season, f.shelf_life, f.suitable_people,
+    f.taboo_people, f.description, f.image_url, f.barcode, f.`status`, f.created_time, f.updated_time,
+    fc.name as category_name
+    from foods f
+    left join food_categories fc on f.category_id = fc.id
+    where f.id = #{id,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectFoodNutrients" resultType="com.vo.FoodNutrientVO">
+    select
+    fn.nutrient_id as nutrientId,
+    n.name as nutrientName,
+    n.unit,
+    fn.content
+    from food_nutrients fn
+    inner join nutrients n on fn.nutrient_id = n.id
+    where fn.food_id = #{foodId,jdbcType=BIGINT}
+  </select>
+
+  <select id="selectFoodListWithNutrients" resultType="com.vo.FoodListVO">
+    select
+    f.id, f.`name`, f.category_id, f.scientific_name, f.origin, f.season, f.shelf_life,
+    f.image_url, f.`status`, f.created_time,
+    fc.name as category_name,
+    max(case when fn.nutrient_id = 1 then fn.content end) as calories,
+    max(case when fn.nutrient_id = 2 then fn.content end) as protein
+    from foods f
+    left join food_categories fc on f.category_id = fc.id
+    left join food_nutrients fn on f.id = fn.food_id and fn.nutrient_id in (1, 2)
+    where 1=1
+    <if test="keyword != null and keyword != ''">
+      and (f.`name` like concat('%', #{keyword}, '%') or f.description like concat('%', #{keyword}, '%'))
+    </if>
+    <if test="categoryId != null">
+      and f.category_id = #{categoryId,jdbcType=BIGINT}
+    </if>
+    <if test="season != null and season != ''">
+      and f.season = #{season,jdbcType=VARCHAR}
+    </if>
+    group by f.id, f.`name`, f.category_id, f.scientific_name, f.origin, f.season, f.shelf_life,
+    f.image_url, f.`status`, f.created_time, fc.name
+    order by f.created_time desc
+  </select>
+</mapper>

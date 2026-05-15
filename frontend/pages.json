@@ -1,0 +1,152 @@
+{
+	"pages": [
+	{
+		"path" : "pages/loginPage/loginPage",
+		"style" : 
+		{
+			"navigationBarTitleText" : "登录"
+		}
+	},
+	{
+		"path" : "pages/mainPage/mainPage",
+		"style" : 
+		{
+			"navigationBarTitleText" : "首页",
+			"navigationStyle": "custom"
+		}
+	},
+	{
+		"path" : "pages/dayEatPage/dayEatPage",
+		"style" : 
+		{
+			"navigationBarTitleText" : "饮食记录"
+		}
+	},
+	{
+		"path" : "pages/foodPage/foodPage",
+		"style" : 
+		{
+			"navigationBarTitleText" : "食材管理"
+		}
+	},
+	{
+		"path" : "pages/healthPage/healthPage",
+		"style" : 
+		{
+			"navigationBarTitleText" : "健康分析"
+		}
+	},
+	{
+		"path" : "pages/minePage/minePage",
+		"style" : 
+		{
+			"navigationBarTitleText" : "个人中心"
+		}
+	},
+	{
+		"path" : "pages/familyPage/familyPage",
+		"style" : 
+		{
+			"navigationBarTitleText" : "家庭群组"
+		}
+	},
+	{
+		"path" : "pages/foodDetail/foodDetail",
+		"style" : 
+		{
+			"navigationBarTitleText" : "食材详情"
+		}
+	},
+	{
+		"path" : "pages/recipeDetail/recipeDetail",
+		"style" : 
+		{
+			"navigationBarTitleText" : "菜谱详情"
+		}
+	},
+	{
+		"path" : "pages/addDietRecord/addDietRecord",
+		"style" : 
+		{
+			"navigationBarTitleText" : "添加记录"
+		}
+	},
+	{
+		"path" : "pages/editProfile/editProfile",
+		"style" : 
+		{
+			"navigationBarTitleText" : "编辑资料"
+		}
+	},
+	{
+		"path" : "pages/aiRecommend/aiRecommend",
+		"style" : 
+		{
+			"navigationBarTitleText" : "AI智能推荐",
+			"navigationStyle": "custom"
+		}
+	},
+	{
+		"path" : "pages/aiSearch/aiSearch",
+		"style" : 
+		{
+			"navigationBarTitleText" : "智能搜索",
+			"navigationStyle": "custom"
+		}
+	},
+	{
+		"path" : "pages/dietPlan/dietPlan",
+		"style" : 
+		{
+			"navigationBarTitleText" : "膳食计划",
+			"navigationStyle": "custom"
+		}
+	},
+	{
+		"path" : "pages/healthReport/healthReport",
+		"style" : 
+		{
+			"navigationBarTitleText" : "健康报告"
+		}
+	},
+	{
+		"path" : "pages/feedback/feedback",
+		"style" : 
+		{
+			"navigationBarTitleText" : "意见反馈"
+		}
+	}],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8",
+		"app-plus": {
+			"background": "#efeff4"
+		}
+	},
+	"tabBar": {
+		"list": [
+			{
+				"pagePath": "pages/mainPage/mainPage",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/dayEatPage/dayEatPage",
+				"text": "饮食记录"
+			},
+			{
+				"pagePath": "pages/foodPage/foodPage",
+				"text": "食材管理"
+			},
+			{
+				"pagePath": "pages/healthPage/healthPage",
+				"text": "健康分析"
+			},
+			{
+				"pagePath": "pages/minePage/minePage",
+				"text": "个人中心"
+			}
+		]
+	}
+}

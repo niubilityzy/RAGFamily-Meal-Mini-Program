@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.FamilyMembersMapper">
+  <resultMap id="BaseResultMap" type="com.domain.FamilyMembers">
+    <!--@mbg.generated-->
+    <!--@Table family_members-->
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="family_id" jdbcType="BIGINT" property="familyId" />
+    <result column="user_id" jdbcType="BIGINT" property="userId" />
+    <result column="role" jdbcType="TINYINT" property="role" />
+    <result column="join_time" jdbcType="TIMESTAMP" property="joinTime" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, family_id, user_id, `role`, join_time, `status`
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select
+    <include refid="Base_Column_List" />
+    from family_members
+    where id = #{id,jdbcType=BIGINT}
+  </select>
+  <select id="selectByFamilyId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from family_members
+    where family_id = #{familyId,jdbcType=BIGINT}
+      and status = 1
+  </select>
+  <select id="selectByUserId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from family_members
+    where user_id = #{userId,jdbcType=BIGINT}
+      and status = 1
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from family_members
+    where id = #{id,jdbcType=BIGINT}
+  </delete>
+  <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.FamilyMembers" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into family_members (family_id, user_id, `role`, 
+      join_time, `status`)
+    values (#{familyId,jdbcType=BIGINT}, #{userId,jdbcType=BIGINT}, #{role,jdbcType=TINYINT}, 
+      #{joinTime,jdbcType=TIMESTAMP}, #{status,jdbcType=TINYINT})
+  </insert>
+  <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.FamilyMembers" useGeneratedKeys="true">
+    <!--@mbg.generated-->
+    insert into family_members
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="familyId != null">
+        family_id,
+      </if>
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="role != null">
+        `role`,
+      </if>
+      <if test="joinTime != null">
+        join_time,
+      </if>
+      <if test="status != null">
+        `status`,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="familyId != null">
+        #{familyId,jdbcType=BIGINT},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="role != null">
+        #{role,jdbcType=TINYINT},
+      </if>
+      <if test="joinTime != null">
+        #{joinTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.domain.FamilyMembers">
+    <!--@mbg.generated-->
+    update family_members
+    <set>
+      <if test="familyId != null">
+        family_id = #{familyId,jdbcType=BIGINT},
+      </if>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="role != null">
+        `role` = #{role,jdbcType=TINYINT},
+      </if>
+      <if test="joinTime != null">
+        join_time = #{joinTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        `status` = #{status,jdbcType=TINYINT},
+      </if>
+    </set>
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.domain.FamilyMembers">
+    <!--@mbg.generated-->
+    update family_members
+    set family_id = #{familyId,jdbcType=BIGINT},
+      user_id = #{userId,jdbcType=BIGINT},
+      `role` = #{role,jdbcType=TINYINT},
+      join_time = #{joinTime,jdbcType=TIMESTAMP},
+      `status` = #{status,jdbcType=TINYINT}
+    where id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>
