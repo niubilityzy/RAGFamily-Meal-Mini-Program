@@ -17,12 +17,12 @@
   </resultMap>
   <sql id="Base_Column_List">
     <!--@mbg.generated-->
-    id, user_id, record_date, meal_type, recipe_id, record_time, total_calories, notes, created_time, 
+    id, user_id, record_date, meal_type, recipe_id, record_time, total_calories, notes, created_time,
     updated_time
   </sql>
   <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
     <!--@mbg.generated-->
-    select 
+    select
     <include refid="Base_Column_List" />
     from diet_records
     where id = #{id,jdbcType=BIGINT}
@@ -54,11 +54,11 @@
   </delete>
   <insert id="insert" keyColumn="id" keyProperty="id" parameterType="com.domain.DietRecords" useGeneratedKeys="true">
     <!--@mbg.generated-->
-    insert into diet_records (user_id, record_date, meal_type, 
-      recipe_id, record_time, total_calories, notes, 
+    insert into diet_records (user_id, record_date, meal_type,
+      recipe_id, record_time, total_calories, notes,
       created_time, updated_time)
-    values (#{userId,jdbcType=BIGINT}, #{recordDate,jdbcType=DATE}, #{mealType,jdbcType=TINYINT}, 
-      #{recipeId,jdbcType=BIGINT}, #{recordTime,jdbcType=TIMESTAMP}, #{totalCalories,jdbcType=DECIMAL}, #{notes,jdbcType=LONGVARCHAR}, 
+    values (#{userId,jdbcType=BIGINT}, #{recordDate,jdbcType=DATE}, #{mealType,jdbcType=TINYINT},
+      #{recipeId,jdbcType=BIGINT}, #{recordTime,jdbcType=TIMESTAMP}, #{totalCalories,jdbcType=DECIMAL}, #{notes,jdbcType=LONGVARCHAR},
       #{createdTime,jdbcType=TIMESTAMP}, #{updatedTime,jdbcType=TIMESTAMP})
   </insert>
   <insert id="insertSelective" keyColumn="id" keyProperty="id" parameterType="com.domain.DietRecords" useGeneratedKeys="true">

@@ -46,3 +46,9 @@ dist/
 
 ### Logs ###
 *.log
+
+### Media ###
+*.mp4
+*.avi
+*.mov
+*.wmv

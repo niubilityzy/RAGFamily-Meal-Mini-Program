@@ -5,11 +5,16 @@ import com.algorithm.NutritionCalculator;
 import com.common.BusinessException;
 import com.domain.*;
 import com.mapper.*;
+import com.rag.RAGService;
+import cn.hutool.json.JSONUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.*;
 
+@Slf4j
 @Service
 public class DietaryService {
 
@@ -30,6 +35,15 @@ public class DietaryService {
 
     @Autowired
     private RecipeStepsMapper recipeStepsMapper;
+
+    @Autowired
+    private RecipeFoodsMapper recipeFoodsMapper;
+
+    @Autowired
+    private DietRecordNutrientsMapper dietRecordNutrientsMapper;
+
+    @Autowired
+    private RAGService ragService;
 
     public List<Foods> getFoodList(Long categoryId, String keyword) {
         return foodsMapper.selectByCondition(keyword, categoryId, null);
@@ -178,10 +192,121 @@ public class DietaryService {
         return result;
     }
 
+    // nutrients表中的营养成分ID（与init.sql初始化数据对应）
+    private static final long NUTRIENT_ID_PROTEIN = 2L;
+    private static final long NUTRIENT_ID_FAT = 3L;
+    private static final long NUTRIENT_ID_CARB = 4L;
+
     public void addDietRecord(Long userId, DietRecords record) {
         record.setUserId(userId);
         record.setCreatedTime(new Date());
+
+        // 1. 插入饮食记录主表
         dietRecordsMapper.insertSelective(record);
+
+        // 2. 调用AI估算营养素，写入 diet_record_nutrients 关联表
+        try {
+            Map<String, BigDecimal> nutrients = estimateNutrients(record);
+            if (nutrients != null) {
+                Date now = new Date();
+                insertNutrientRecord(record.getId(), NUTRIENT_ID_PROTEIN, nutrients.get("protein"), now);
+                insertNutrientRecord(record.getId(), NUTRIENT_ID_FAT, nutrients.get("fat"), now);
+                insertNutrientRecord(record.getId(), NUTRIENT_ID_CARB, nutrients.get("carbs"), now);
+            }
+        } catch (Exception e) {
+            log.warn("AI营养素估算失败，仅保存热量数据: {}", e.getMessage());
+        }
+    }
+
+    private void insertNutrientRecord(Long recordId, Long nutrientId, BigDecimal intake, Date now) {
+        if (intake == null) return;
+        DietRecordNutrients drn = new DietRecordNutrients();
+        drn.setRecordId(recordId);
+        drn.setNutrientId(nutrientId);
+        drn.setIntake(intake);
+        drn.setCreatedTime(now);
+        drn.setUpdatedTime(now);
+        dietRecordNutrientsMapper.insertSelective(drn);
+    }
+
+    /**
+     * 调用AI估算一餐的蛋白质、碳水、脂肪含量
+     */
+    private Map<String, BigDecimal> estimateNutrients(DietRecords record) {
+        StringBuilder foodDesc = new StringBuilder();
+
+        // 如果关联了菜谱，获取菜谱及食材信息
+        if (record.getRecipeId() != null) {
+            Recipes recipe = recipesMapper.selectByPrimaryKey(record.getRecipeId());
+            if (recipe != null) {
+                foodDesc.append("菜谱: ").append(recipe.getName());
+                if (recipe.getDescription() != null) {
+                    foodDesc.append("，").append(recipe.getDescription());
+                }
+                if (recipe.getCuisineType() != null) {
+                    foodDesc.append("，菜系: ").append(recipe.getCuisineType());
+                }
+                if (recipe.getCookingMethod() != null) {
+                    foodDesc.append("，烹饪方式: ").append(recipe.getCookingMethod());
+                }
+
+                // 获取食材列表
+                List<RecipeFoods> foods = recipeFoodsMapper.selectByRecipeId(recipe.getId());
+                if (foods != null && !foods.isEmpty()) {
+                    foodDesc.append("\n食材组成: ");
+                    for (int i = 0; i < foods.size(); i++) {
+                        RecipeFoods rf = foods.get(i);
+                        if (i > 0) foodDesc.append("、");
+                        foodDesc.append(rf.getFoodName() != null ? rf.getFoodName() : "食材" + rf.getFoodId());
+                        if (rf.getQuantity() != null) {
+                            foodDesc.append(rf.getQuantity()).append(rf.getUnit() != null ? rf.getUnit() : "克");
+                        }
+                    }
+                }
+            }
+        }
+
+        // 如果有备注，补充说明
+        if (record.getNotes() != null && !record.getNotes().isEmpty()) {
+            if (foodDesc.length() > 0) foodDesc.append("\n");
+            foodDesc.append("备注: ").append(record.getNotes());
+        }
+
+        // 如果没有任何食物描述信息，无法估算
+        if (foodDesc.length() == 0) {
+            return null;
+        }
+
+        String calories = record.getTotalCalories() != null ? record.getTotalCalories().toPlainString() : "未知";
+
+        String systemPrompt = "你是一位专业的营养师。用户会提供一顿饭的食物信息和总热量，请按正常一餐的量估算这顿饭的蛋白质(克)、碳水化合物(克)、脂肪(克)含量。\n\n"
+                + "请严格返回以下JSON格式，不要包含任何其他文字:\n"
+                + "{\"protein\": 数值, \"carbs\": 数值, \"fat\": 数值}\n\n"
+                + "注意: 蛋白质+碳水+脂肪对应的热量之和应与总热量基本一致(1g蛋白质=4大卡, 1g碳水=4大卡, 1g脂肪=9大卡)。";
+
+        String userQuery = "食物信息: " + foodDesc.toString() + "\n总热量: " + calories + "大卡\n请估算这顿饭的蛋白质、碳水、脂肪含量。";
+
+        String response = ragService.generateStructuredResponse(systemPrompt, userQuery, Collections.emptyList());
+
+        // 解析JSON响应
+        String jsonStr = response.trim();
+        // 提取JSON部分（兼容AI返回包含```json```包裹的情况）
+        int jsonStart = jsonStr.indexOf("{");
+        int jsonEnd = jsonStr.lastIndexOf("}");
+        if (jsonStart >= 0 && jsonEnd > jsonStart) {
+            jsonStr = jsonStr.substring(jsonStart, jsonEnd + 1);
+        }
+
+        Map<String, BigDecimal> result = new HashMap<>();
+        cn.hutool.json.JSONObject json = JSONUtil.parseObj(jsonStr);
+        result.put("protein", BigDecimal.valueOf(json.getDouble("protein")));
+        result.put("carbs", BigDecimal.valueOf(json.getDouble("carbs")));
+        result.put("fat", BigDecimal.valueOf(json.getDouble("fat")));
+
+        log.info("AI营养素估算成功 - 菜谱ID:{}, 热量:{}, 蛋白质:{}, 碳水:{}, 脂肪:{}",
+                record.getRecipeId(), calories, result.get("protein"), result.get("carbs"), result.get("fat"));
+
+        return result;
     }
 
     public List<DietRecords> getDietRecordList(Long userId, Date startDate, Date endDate) {

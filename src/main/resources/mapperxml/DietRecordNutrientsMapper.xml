@@ -22,6 +22,12 @@
     from diet_record_nutrients
     where id = #{id,jdbcType=BIGINT}
   </select>
+  <select id="selectByRecordId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from diet_record_nutrients
+    where record_id = #{recordId,jdbcType=BIGINT}
+  </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
     <!--@mbg.generated-->
     delete from diet_record_nutrients

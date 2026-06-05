@@ -1,9 +1,11 @@
 package com.rag;
 
 import com.algorithm.NutritionCalculator;
+import com.domain.DietRecordNutrients;
 import com.domain.DietRecords;
 import com.domain.Recipes;
 import com.domain.Users;
+import com.mapper.DietRecordNutrientsMapper;
 import com.mapper.DietRecordsMapper;
 import com.mapper.RecipesMapper;
 import com.mapper.UsersMapper;
@@ -37,6 +39,9 @@ public class DietPlanRAGService {
 
     @Autowired
     private DietRecordsMapper dietRecordsMapper;
+
+    @Autowired
+    private DietRecordNutrientsMapper dietRecordNutrientsMapper;
 
     @Autowired
     private RecipesMapper recipesMapper;
@@ -354,18 +359,28 @@ public class DietPlanRAGService {
         SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm");
 
         for (DietRecords record : todayRecords) {
-            // 累加营养值
+            // 累加热量
             if (record.getTotalCalories() != null) {
                 consumedCalories = consumedCalories.add(record.getTotalCalories());
             }
-            if (record.getTotalProtein() != null) {
-                consumedProtein = consumedProtein.add(record.getTotalProtein());
-            }
-            if (record.getTotalCarbs() != null) {
-                consumedCarbs = consumedCarbs.add(record.getTotalCarbs());
-            }
-            if (record.getTotalFat() != null) {
-                consumedFat = consumedFat.add(record.getTotalFat());
+
+            // 从 diet_record_nutrients 查询该记录的营养素 (id=2蛋白质, id=3脂肪, id=4碳水)
+            BigDecimal recordProtein = BigDecimal.ZERO;
+            BigDecimal recordCarbs = BigDecimal.ZERO;
+            BigDecimal recordFat = BigDecimal.ZERO;
+            List<DietRecordNutrients> nutrients = dietRecordNutrientsMapper.selectByRecordId(record.getId());
+            for (DietRecordNutrients n : nutrients) {
+                if (n.getIntake() == null) continue;
+                if (n.getNutrientId() == 2L) {
+                    recordProtein = n.getIntake();
+                    consumedProtein = consumedProtein.add(n.getIntake());
+                } else if (n.getNutrientId() == 3L) {
+                    recordFat = n.getIntake();
+                    consumedFat = consumedFat.add(n.getIntake());
+                } else if (n.getNutrientId() == 4L) {
+                    recordCarbs = n.getIntake();
+                    consumedCarbs = consumedCarbs.add(n.getIntake());
+                }
             }
 
             // 构建记录VO
@@ -374,9 +389,9 @@ public class DietPlanRAGService {
             recordVO.setMealType(record.getMealType());
             recordVO.setMealTypeText(getMealTypeText(record.getMealType()));
             recordVO.setCalories(record.getTotalCalories());
-            recordVO.setProtein(record.getTotalProtein());
-            recordVO.setCarbs(record.getTotalCarbs());
-            recordVO.setFat(record.getTotalFat());
+            recordVO.setProtein(recordProtein);
+            recordVO.setCarbs(recordCarbs);
+            recordVO.setFat(recordFat);
             recordVO.setNotes(record.getNotes());
 
             // 获取菜谱名称
